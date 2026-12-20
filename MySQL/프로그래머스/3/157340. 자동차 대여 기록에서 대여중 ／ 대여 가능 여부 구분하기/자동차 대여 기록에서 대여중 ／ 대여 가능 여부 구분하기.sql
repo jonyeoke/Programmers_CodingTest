@@ -1,5 +1,6 @@
 -- 코드를 입력하세요
-SELECT CAR_ID,
+SELECT
+    CAR_ID,
     MAX(CASE
         WHEN START_DATE <= '2022-10-16' AND END_DATE >= '2022-10-16' THEN '대여중'
         ELSE '대여 가능'

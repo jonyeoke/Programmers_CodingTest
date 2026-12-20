@@ -1,2 +1,2 @@
-SELECT count(distinct name)
-FROM animal_ins a
+SELECT COUNT(DISTINCT NAME) AS count
+FROM ANIMAL_INS

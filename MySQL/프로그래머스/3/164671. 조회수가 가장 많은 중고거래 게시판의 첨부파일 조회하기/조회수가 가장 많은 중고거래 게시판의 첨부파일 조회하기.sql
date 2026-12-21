@@ -1,4 +1,8 @@
-select concat('/home/grep/src/',b.board_id,'/',f.file_id,f.file_name,f.file_ext) as file_path
-from used_goods_board as b join used_goods_file as f on b.board_id = f.board_id
-where b.views = (select max(views) from used_goods_board)
-order by file_id desc;
+-- 코드를 입력하세요
+SELECT CONCAT('/home/grep/src/',F.BOARD_ID,'/',F.FILE_ID,F.FILE_NAME,F.FILE_EXT)AS FILE_PATH
+FROM USED_GOODS_BOARD B JOIN USED_GOODS_FILE F ON B.BOARD_ID = F.BOARD_ID
+WHERE B.BOARD_ID = (SELECT BOARD_ID
+                 FROM USED_GOODS_BOARD
+                 ORDER BY VIEWS DESC
+                 LIMIT 1)
+ORDER BY F.FILE_ID DESC;
